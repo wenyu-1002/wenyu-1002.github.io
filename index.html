@@ -70,285 +70,306 @@
 
       <div class="outer">
         <section id="main"><style>
-  /* 1. 彻底清掉默认主题的横幅、侧边栏和宽度限制 */
-  #header, #main-nav, #sidebar, #footer {
-    display: none !important;
-  }
+  #header, #main-nav, #sidebar, #footer { display: none !important; }
   html, body {
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    overflow-x: hidden !important;
-    background: #edf5f2 !important;
+    margin: 0 !important; padding: 0 !important;
+    width: 100% !important; max-width: 100% !important;
+    overflow-x: hidden !important; background: #edf5f2 !important;
+    scroll-behavior: smooth;
+    font-family: "Songti SC","Noto Serif SC","STSong","KaiTi",Georgia,serif;
   }
   #wrap, #content, #content .outer, #content .inner,
   .outer, .inner, #main, #main .inner {
-    width: 100vw !important;
-    max-width: 100vw !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    float: none !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    border: none !important;
-    position: static !important;
+    width: 100vw !important; max-width: 100vw !important;
+    margin: 0 !important; padding: 0 !important;
+    float: none !important; background: transparent !important;
+    box-shadow: none !important; border: none !important; position: static !important;
   }
 
-  /* 2. 满屏大图封面：宽度铺满、高度占满一屏 */
+  /* 封面保持原样 */
   .hero-cover {
-    position: relative;
-    width: 100vw !important;
-    max-width: 100vw !important;
-    height: 100vh;
-    min-height: 640px;
-    margin: 0 !important;
-    left: 0 !important;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    position: relative; width: 100vw !important; max-width: 100vw !important;
+    height: 92vh; min-height: 600px; margin: 0 !important;
+    display: flex; flex-direction: column; justify-content: space-between;
     box-sizing: border-box;
     background:
-      linear-gradient(
-        180deg,
-        rgba(18, 36, 32, 0.42) 0%,
-        rgba(18, 36, 32, 0.18) 48%,
-        rgba(237, 245, 242, 0.92) 88%,
-        #edf5f2 100%
-      ),
+      linear-gradient(180deg, rgba(18,36,32,.40) 0%, rgba(18,36,32,.16) 48%, rgba(237,245,242,.94) 88%, #edf5f2 100%),
       url('/css/images/banner.jpg') center 35% / cover no-repeat !important;
   }
-
-  /* 顶部导航 */
   .hero-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 24px 5vw;
-    color: #fff;
-    font-size: 14px;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, .45);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 5vw; color: #fff; font-size: 14px;
+    text-shadow: 0 2px 10px rgba(0,0,0,.45);
   }
-  .hero-brand {
-    font-weight: 700;
-    letter-spacing: 2px;
-    font-size: 17px;
-  }
-  .hero-links {
-    display: flex;
-    gap: 24px;
-  }
-  .hero-links a {
-    color: #fff;
-    text-decoration: none;
-    opacity: .92;
-    transition: .25s;
-  }
-  .hero-links a:hover {
-    opacity: 1;
-    transform: translateY(-1px);
-  }
+  .hero-brand { font-weight: 700; letter-spacing: 2px; font-size: 17px; }
+  .hero-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .hero-links a { color: #fff; text-decoration: none; opacity: .92; transition: .25s; }
+  .hero-links a:hover { opacity: 1; }
 
-  /* 中间大字 */
   .hero-center {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: #fff;
-    padding: 0 20px 8vh;
-    text-shadow:
-      0 6px 24px rgba(18, 36, 32, .58),
-      0 2px 6px rgba(0, 0, 0, .35);
+    flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; color: #fff; padding: 0 20px 8vh;
+    text-shadow: 0 6px 24px rgba(18,36,32,.58), 0 2px 6px rgba(0,0,0,.35);
   }
   .hero-center h1 {
-    margin: 0 0 16px;
-    font-size: clamp(30px, 4.6vw, 54px);
-    letter-spacing: 4px;
-    font-weight: 700;
-    color: #fff !important;
+    margin: 0 0 14px; font-size: clamp(30px,4.6vw,52px);
+    letter-spacing: 5px; font-weight: 700; color: #fff !important;
   }
   .hero-center p {
-    margin: 0 0 28px;
-    font-size: clamp(14px, 1.6vw, 18px);
-    letter-spacing: 1.5px;
-    opacity: .95;
+    margin: 0 0 26px; font-size: clamp(14px,1.6vw,18px);
+    letter-spacing: 2px; opacity: .94;
   }
   .hero-enter {
-    display: inline-block;
-    padding: 10px 26px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, .88);
-    color: #2d4641 !important;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    box-shadow: 0 8px 24px rgba(18, 36, 32, .22);
-    text-shadow: none;
-    transition: .28s;
+    display: inline-block; padding: 9px 24px; border-radius: 999px;
+    background: rgba(255,255,255,.88); color: #2d4641 !important;
+    text-decoration: none; font-size: 14px; letter-spacing: 1.5px;
+    box-shadow: 0 8px 24px rgba(18,36,32,.20); transition: .28s;
   }
-  .hero-enter:hover {
-    transform: translateY(-2px);
-    background: #fff;
-  }
+  .hero-enter:hover { transform: translateY(-2px); background: #fff; }
 
-  /* 3. 下方内容区：向上叠一点，衔接封面底部渐隐 */
+  /* 主体 */
   .page-body {
-    width: 100%;
-    max-width: 1080px;
-    margin: -48px auto 0;
-    padding: 0 16px 60px;
-    position: relative;
-    z-index: 2;
-    box-sizing: border-box;
+    width: 100%; max-width: 960px; margin: -42px auto 0;
+    padding: 0 16px 70px; position: relative; z-index: 2; box-sizing: border-box;
   }
 
-  /* 你的水墨卡片分块 */
+  /* 小筑卡片：收窄一点，不霸屏 */
   .water-block {
-    width: 100%;
-    border-radius: 26px;
-    overflow: hidden;
-    border: 1px solid rgba(126, 168, 156, .28);
-    box-shadow: 0 16px 46px rgba(46, 85, 74, .13);
-    margin-bottom: 28px;
+    max-width: 860px; margin: 0 auto 38px;
+    border-radius: 24px; overflow: hidden;
+    border: 1px solid rgba(126,168,156,.26);
+    box-shadow: 0 14px 38px rgba(46,85,74,.10);
     background: transparent;
   }
   .water-block iframe {
-    width: 100%;
-    height: 680px;
-    border: none;
-    display: block;
-    background: transparent;
+    width: 100%; height: 600px; border: none; display: block; background: transparent;
   }
 
-  /* 文章列表标题 */
-  .section-head {
-    margin: 8px 4px 14px;
-    font-size: 14px;
+  /* ===== 一列树状时间轴 ===== */
+  .tree-wrap {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 10px 12px 20px 42px;
+  }
+  /* 树干主线：像墨枝一样渐隐 */
+  .tree-wrap::before {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 6px;
+    bottom: 18px;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba(78,122,108,0) 0%,
+      rgba(78,122,108,.42) 8%,
+      rgba(122,167,151,.34) 85%,
+      rgba(122,167,151,0) 100%
+    );
+  }
+
+  .tree-head {
+    position: relative;
+    margin: 0 0 22px;
+    font-size: 15px;
     color: #4e7a6c;
-    letter-spacing: 1.5px;
+    letter-spacing: 3px;
     font-weight: 600;
   }
-
-  /* 4. 下方文章卡片统一玉色玻璃风 */
-  .post-archive .article {
-    background: rgba(255, 255, 255, .86) !important;
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(126, 168, 156, .30) !important;
-    border-radius: 22px !important;
-    box-shadow: 0 14px 36px rgba(46, 85, 74, .08) !important;
-    padding: 24px 28px !important;
-    margin: 0 0 22px !important;
-  }
-  .post-archive .article-inner {
-    background: transparent !important;
-    border: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  .post-archive .article-title a {
-    color: #2d4641 !important;
-  }
-  .post-archive .article-entry,
-  .post-archive .article-meta {
-    color: #3d5c55 !important;
-  }
-  .post-archive .article-more-link a {
-    background: linear-gradient(135deg, #7aa797, #4e7a6c) !important;
-    color: #fff !important;
-    border: none !important;
-    border-radius: 10px !important;
-    padding: 6px 14px !important;
-  }
-  .post-archive .pagination {
+  .tree-head::before {
+    content: "❦";
+    position: absolute;
+    left: -33px;
+    top: -2px;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
     text-align: center;
-    margin-top: 20px;
+    font-size: 13px;
+    color: #4e7a6c;
+    background: #edf5f2;
+    border-radius: 50%;
   }
-  .post-archive .pagination a {
-    color: #4e7a6c !important;
-    border-color: rgba(126, 168, 156, .35) !important;
+
+  /* 年份节点 */
+  .tree-year {
+    position: relative;
+    margin: 26px 0 14px;
+    font-size: 13px;
+    color: #67817b;
+    letter-spacing: 3px;
+  }
+  .tree-year::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #7aa797;
+    box-shadow: 0 0 0 4px rgba(168,200,192,.28);
+  }
+
+  /* 单个时间轴条目：无大白框，书卷气 */
+  .tree-item {
+    position: relative;
+    padding: 10px 0 16px;
+    border-bottom: 1px dashed rgba(126,168,156,.22);
+    transition: .25s ease;
+  }
+  .tree-item:last-child { border-bottom: none; }
+  .tree-item:hover { transform: translateX(4px); }
+
+  .tree-item::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 17px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    border: 1.5px solid #7aa797;
+    background: #edf5f2;
+    transition: .25s ease;
+  }
+  .tree-item:hover::before {
+    background: #4e7a6c;
+    box-shadow: 0 0 0 4px rgba(122,167,151,.20);
+  }
+
+  .tree-date {
+    font-size: 12px;
+    color: #78938b;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .tree-title {
+    display: inline-block;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #2d4641 !important;
+    text-decoration: none;
+    transition: .25s;
+  }
+  .tree-title:hover { color: #4e7a6c !important; }
+  .tree-title::after {
+    content: " ›";
+    font-weight: 400;
+    color: #7aa797;
+    opacity: .7;
+  }
+  .tree-excerpt {
+    margin: 5px 0 0;
+    font-size: 13.5px;
+    color: #5a756e;
+    line-height: 1.8;
+    letter-spacing: .6px;
+  }
+
+  /* 可添加的枝干分区：极简，不占位置 */
+  .tree-branch {
+    position: relative;
+    margin: 14px 0 18px;
+    padding: 4px 0 4px 0;
+  }
+  .tree-branch::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 13px;
+    width: 12px;
+    height: 1px;
+    background: rgba(122,167,151,.45);
+  }
+  .branch-title {
+    font-size: 15px;
+    color: #2d4641;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .branch-title span {
+    font-size: 12px;
+    color: #78938b;
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin-left: 8px;
+  }
+  .branch-text {
+    margin: 0;
+    font-size: 13.5px;
+    color: #5a756e;
+    line-height: 1.8;
+    letter-spacing: .5px;
   }
 
   @media (max-width: 700px) {
-    .water-block iframe {
-      height: 760px;
-    }
-    .hero-nav {
-      padding: 16px 18px;
-    }
-    .hero-links {
-      gap: 14px;
-      font-size: 13px;
-    }
+    .water-block iframe { height: 720px; }
+    .tree-wrap { padding-left: 34px; }
+    .tree-wrap::before { left: 14px; }
+    .tree-head::before { left: -29px; }
+    .tree-item::before { left: -24px; }
+    .tree-branch::before { left: -20px; }
   }
 </style>
 
-<!-- 满屏封面 -->
 <section class="hero-cover">
   <nav class="hero-nav">
-    <div class="hero-brand">生活总是千疮百孔，好透气</div>
+    <div class="hero-brand">天青雨过 · wenyu-1002</div>
     <div class="hero-links">
-      <a href="/">首页</a>
-      <a href="/archives/">时间轴</a>
-      <a href="/tags/">标签</a>
+      <a href="#top">引物栏</a>
       <a href="#water">小筑</a>
+      <a href="#study">学习内容</a>
+      <a href="#thoughts">思考</a>
+      <a href="#poems">诗集</a>
+      <a href="#timeline">时间轴</a>
     </div>
   </nav>
-
   <div class="hero-center">
     <h1>天青雨过 · wenyu-1002</h1>
-    <p>雨落青瓦，半盏清茶</p>
+    <p>雨落青瓦，半盏清茶，念往昔，思华年</p>
     <a href="#water" class="hero-enter">进入小筑 ↓</a>
   </div>
 </section>
 
-<!-- 水墨卡片 + 文章列表 -->
-<div class="page-body" id="water">
-  <div class="water-block">
+<div class="page-body" id="top">
+  <div class="water-block" id="water">
     <iframe src="/home/" scrolling="no"></iframe>
   </div>
 
-  <div class="section-head">📜 碎碎念</div>
-  <div class="post-archive">
-    
-  
-  
-    
-    
-      
-      
-      <section class="archives-wrap">
-        <div class="archive-year-wrap">
-          <a href="/archives/2026" class="archive-year">2026</a>
-        </div>
-        <div class="archives">
-    
-    <article class="archive-article archive-type-post">
-  <div class="archive-article-inner">
-    <header class="archive-article-header">
-      <a href="/2026/01/02/test/" class="archive-article-date">
-  <time class="dt-published" datetime="2026-01-02T07:41:10.000Z" itemprop="datePublished">Jan 2</time>
-</a>
-      
-  
-    <h1 itemprop="name">
-      <a class="archive-article-title" href="/2026/01/02/test/">红豆曲</a>
-    </h1>
-  
+  <div class="tree-wrap" id="timeline">
+    <div class="tree-head">书卷枝干 · 时间轴</div>
 
-    </header>
-  </div>
-</article>
-  
-  
-    </div></section>
-  
+    <!-- 可添加分区 1 -->
+    <section class="tree-branch" id="study">
+      <div class="branch-title">学习内容 <span>代码与课程</span></div>
+      <p class="branch-text">C语言、Hexo 搭建与课程笔记，慢慢补充。</p>
+    </section>
 
+    <!-- 可添加分区 2 -->
+    <section class="tree-branch" id="thoughts">
+      <div class="branch-title">思考 <span>碎碎念与随笔</span></div>
+      <p class="branch-text">雨落青瓦，半盏清茶，把零散的念头记在这里。</p>
+    </section>
 
+    <!-- 可添加分区 3 -->
+    <section class="tree-branch" id="poems">
+      <div class="branch-title">诗集 <span>诗词摘记</span></div>
+      <p class="branch-text">《红豆曲》与读到的句子，见下方时间轴。</p>
+    </section>
 
+    
+      <div class="tree-year">2026</div>
+    
+      <article class="tree-item">
+        <div class="tree-date">01月02日</div>
+        <a class="tree-title" href="/2026/01/02/test/">红豆曲</a>
+        <p class="tree-excerpt">万般缱绻，浮生痴念</p>
+      </article>
+    
   </div>
 </div></section>
         
