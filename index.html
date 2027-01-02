@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>Hexo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta property="og:type" content="website">
+<meta property="og:title" content="Hexo">
+<meta property="og:url" content="http://example.com/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:locale" content="en_US">
+<meta property="article:author" content="John Doe">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Hexo</a>
+      </h1>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><style>
+  /* 1. 彻底清掉默认主题的横幅、侧边栏和宽度限制 */
+  #header, #main-nav, #sidebar, #footer {
+    display: none !important;
+  }
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    background: #edf5f2 !important;
+  }
+  #wrap, #content, #content .outer, #content .inner,
+  .outer, .inner, #main, #main .inner {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    position: static !important;
+  }
+
+  /* 2. 满屏大图封面：宽度铺满、高度占满一屏 */
+  .hero-cover {
+    position: relative;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100vh;
+    min-height: 640px;
+    margin: 0 !important;
+    left: 0 !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(18, 36, 32, 0.42) 0%,
+        rgba(18, 36, 32, 0.18) 48%,
+        rgba(237, 245, 242, 0.92) 88%,
+        #edf5f2 100%
+      ),
+      url('/css/images/banner.jpg') center 35% / cover no-repeat !important;
+  }
+
+  /* 顶部导航 */
+  .hero-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 5vw;
+    color: #fff;
+    font-size: 14px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .45);
+  }
+  .hero-brand {
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 17px;
+  }
+  .hero-links {
+    display: flex;
+    gap: 24px;
+  }
+  .hero-links a {
+    color: #fff;
+    text-decoration: none;
+    opacity: .92;
+    transition: .25s;
+  }
+  .hero-links a:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+
+  /* 中间大字 */
+  .hero-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    padding: 0 20px 8vh;
+    text-shadow:
+      0 6px 24px rgba(18, 36, 32, .58),
+      0 2px 6px rgba(0, 0, 0, .35);
+  }
+  .hero-center h1 {
+    margin: 0 0 16px;
+    font-size: clamp(30px, 4.6vw, 54px);
+    letter-spacing: 4px;
+    font-weight: 700;
+    color: #fff !important;
+  }
+  .hero-center p {
+    margin: 0 0 28px;
+    font-size: clamp(14px, 1.6vw, 18px);
+    letter-spacing: 1.5px;
+    opacity: .95;
+  }
+  .hero-enter {
+    display: inline-block;
+    padding: 10px 26px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .88);
+    color: #2d4641 !important;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 24px rgba(18, 36, 32, .22);
+    text-shadow: none;
+    transition: .28s;
+  }
+  .hero-enter:hover {
+    transform: translateY(-2px);
+    background: #fff;
+  }
+
+  /* 3. 下方内容区：向上叠一点，衔接封面底部渐隐 */
+  .page-body {
+    width: 100%;
+    max-width: 1080px;
+    margin: -48px auto 0;
+    padding: 0 16px 60px;
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+  }
+
+  /* 你的水墨卡片分块 */
+  .water-block {
+    width: 100%;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 1px solid rgba(126, 168, 156, .28);
+    box-shadow: 0 16px 46px rgba(46, 85, 74, .13);
+    margin-bottom: 28px;
+    background: transparent;
+  }
+  .water-block iframe {
+    width: 100%;
+    height: 680px;
+    border: none;
+    display: block;
+    background: transparent;
+  }
+
+  /* 文章列表标题 */
+  .section-head {
+    margin: 8px 4px 14px;
+    font-size: 14px;
+    color: #4e7a6c;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+  }
+
+  /* 4. 下方文章卡片统一玉色玻璃风 */
+  .post-archive .article {
+    background: rgba(255, 255, 255, .86) !important;
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(126, 168, 156, .30) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 14px 36px rgba(46, 85, 74, .08) !important;
+    padding: 24px 28px !important;
+    margin: 0 0 22px !important;
+  }
+  .post-archive .article-inner {
+    background: transparent !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .post-archive .article-title a {
+    color: #2d4641 !important;
+  }
+  .post-archive .article-entry,
+  .post-archive .article-meta {
+    color: #3d5c55 !important;
+  }
+  .post-archive .article-more-link a {
+    background: linear-gradient(135deg, #7aa797, #4e7a6c) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 6px 14px !important;
+  }
+  .post-archive .pagination {
+    text-align: center;
+    margin-top: 20px;
+  }
+  .post-archive .pagination a {
+    color: #4e7a6c !important;
+    border-color: rgba(126, 168, 156, .35) !important;
+  }
+
+  @media (max-width: 700px) {
+    .water-block iframe {
+      height: 760px;
+    }
+    .hero-nav {
+      padding: 16px 18px;
+    }
+    .hero-links {
+      gap: 14px;
+      font-size: 13px;
+    }
+  }
+</style>
+
+<!-- 满屏封面 -->
+<section class="hero-cover">
+  <nav class="hero-nav">
+    <div class="hero-brand">生活总是千疮百孔，好透气</div>
+    <div class="hero-links">
+      <a href="/">首页</a>
+      <a href="/archives/">时间轴</a>
+      <a href="/tags/">标签</a>
+      <a href="#water">小筑</a>
+    </div>
+  </nav>
+
+  <div class="hero-center">
+    <h1>天青雨过 · wenyu-1002</h1>
+    <p>雨落青瓦，半盏清茶</p>
+    <a href="#water" class="hero-enter">进入小筑 ↓</a>
+  </div>
+</section>
+
+<!-- 水墨卡片 + 文章列表 -->
+<div class="page-body" id="water">
+  <div class="water-block">
+    <iframe src="/home/" scrolling="no"></iframe>
+  </div>
+
+  <div class="section-head">📜 碎碎念</div>
+  <div class="post-archive">
+    
+  
+    <article id="post-test" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/01/02/test/" class="article-date">
+  <time class="dt-published" datetime="2026-01-02T07:41:10.000Z" itemprop="datePublished">2026-01-02</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/01/02/test/">红豆曲</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <div class="poem-card">
+<style>
+  .poem-card {
+    position: relative;
+    margin: 18px auto 8px;
+    max-width: 720px;
+    padding: 42px 34px 34px;
+    border-radius: 22px;
+    background:
+      radial-gradient(circle at 12% 12%, rgba(122,167,151,.10), transparent 45%),
+      radial-gradient(circle at 88% 86%, rgba(185,155,107,.08), transparent 45%),
+      rgba(250, 253, 252, 0.86);
+    border: 1px solid rgba(126, 168, 156, 0.35);
+    box-shadow: 0 18px 45px rgba(46, 85, 74, 0.10);
+    backdrop-filter: blur(10px);
+    font-family: "Songti SC", "Noto Serif SC", "STSong", "KaiTi", "Microsoft YaHei", serif;
+    color: #2d4641;
+    text-align: center;
+    overflow: hidden;
+  }
+  .poem-card::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(126, 168, 156, 0.22);
+    border-radius: 16px;
+    pointer-events: none;
+  }
+  .poem-card::after {
+    content: "黛玉";
+    position: absolute;
+    right: 26px;
+    bottom: 18px;
+    font-size: 46px;
+    color: rgba(122, 167, 151, 0.09);
+    font-weight: 700;
+    letter-spacing: 6px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+<p>  .poem-head {<br>    position: relative;<br>    z-index: 1;<br>    margin-bottom: 26px;<br>  }<br>  .poem-sub {<br>    display: inline-block;<br>    padding: 3px 12px;<br>    border-radius: 999px;<br>    background: rgba(168, 200, 192, 0.22);<br>    border: 1px solid rgba(126, 168, 156, 0.30);<br>    font-size: 12px;<br>    color: #4e7a6c;<br>    letter-spacing: 2px;<br>    margin-bottom: 10px;<br>  }<br>  .poem-title {<br>    margin: 0;<br>    font-size: 28px;<br>    letter-spacing: 8px;<br>    color: #2d4641 !important;<br>    font-weight: 700;<br>    text-indent: 8px;<br>  }<br>  .poem-rule {<br>    width: 72px;<br>    height: 1px;<br>    margin: 16px auto 0;<br>    background: linear-gradient(90deg, transparent, #7aa797, transparent);<br>  }</p>
+<p>  .poem-body {<br>    position: relative;<br>    z-index: 1;<br>    display: inline-block;<br>    text-align: center;<br>    padding: 0 10px;<br>  }<br>  .poem-body p {<br>    margin: 9px 0 !important;<br>    font-size: 16.5px;<br>    line-height: 2.05;<br>    letter-spacing: 1.6px;<br>    color: #35554e;<br>    transition: all .28s ease;<br>    text-indent: 0 !important;<br>  }<br>  .poem-body p:hover {<br>    color: #22443c;<br>    transform: translateY(-1px);<br>    text-shadow: 0 2px 12px rgba(78, 122, 108, 0.18);<br>  }<br>  .poem-body p.emphasis {<br>    margin-top: 16px !important;<br>    font-size: 17.5px;<br>    color: #2d4641;<br>    font-weight: 600;<br>  }</p>
+<p>  .poem-foot {<br>    position: relative;<br>    z-index: 1;<br>    margin-top: 28px;<br>    display: flex;<br>    justify-content: center;<br>    align-items: center;<br>    gap: 12px;<br>  }<br>  .poem-seal {<br>    display: inline-block;<br>    padding: 3px 10px;<br>    border: 1.5px solid rgba(78, 122, 108, 0.55);<br>    border-radius: 5px;<br>    font-size: 12px;<br>    color: #4e7a6c;<br>    letter-spacing: 2px;<br>    transform: rotate(-2deg);<br>    background: rgba(255, 255, 255, 0.45);<br>  }<br>  .poem-seal.red {<br>    border-color: rgba(168, 78, 68, 0.65);<br>    color: #9e463d;<br>    transform: rotate(2deg);<br>    background: rgba(168, 78, 68, 0.06);<br>  }</p>
+<p>  @media (max-width: 700px) {<br>    .poem-card { padding: 30px 18px 26px; }<br>    .poem-title { font-size: 23px; letter-spacing: 5px; }<br>    .poem-body p { font-size: 15px; letter-spacing: 1px; line-height: 1.95; }<br>  }<br></style></p>
+  <div class="poem-head">
+    <div class="poem-sub">红楼梦 · 第二十八回</div>
+    <h2 class="poem-title">红豆曲</h2>
+    <div class="poem-rule"></div>
+  </div>
+
+  <div class="poem-body">
+    <p>滴不尽相思血泪抛红豆，</p>
+    <p>开不完春柳春花满画楼。</p>
+    <p>睡不稳纱窗风雨黄昏后，</p>
+    <p>忘不了新愁与旧愁。</p>
+    <p>咽不下玉粒金莼噎满喉；</p>
+    <p>照不见菱花镜里形容瘦。</p>
+    <p>展不开的眉头，捱不明的更漏。</p>
+    <p class="emphasis">呀！恰便似遮不住的青山隐隐，</p>
+    <p class="emphasis">流不断的绿水悠悠。</p>
+  </div>
+
+  <div class="poem-foot">
+    <span class="poem-seal">曹雪芹</span>
+  </div>
+</div>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/01/02/test/" data-id="cuidT8urXG7f8_b_0hilI1jnu" data-title="红豆曲" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%BA%A2%E6%A5%BC%E6%A2%A6/" rel="tag">红楼梦</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%AF%97%E8%AF%8D/" rel="tag">诗词</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+
+
+
+  </div>
+</div></section>
+        
+          <aside id="sidebar">
+  
+    
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tags</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%BA%A2%E6%A5%BC%E6%A2%A6/" rel="tag">红楼梦</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%AF%97%E8%AF%8D/" rel="tag">诗词</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tag Cloud</h3>
+    <div class="widget tagcloud">
+      <a href="/tags/%E7%BA%A2%E6%A5%BC%E6%A2%A6/" style="font-size: 10px;">红楼梦</a> <a href="/tags/%E8%AF%97%E8%AF%8D/" style="font-size: 10px;">诗词</a>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archives</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/01/">January 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Recent Posts</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/01/02/test/">红豆曲</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2027 John Doe<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
